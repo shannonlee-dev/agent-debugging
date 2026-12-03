@@ -30,7 +30,6 @@ documents:
 tables:
 - file: age.csv
   url: https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007620846&fileDetailSn=1
-  source_url: https://www.data.go.kr/data/15106127/fileData.do
   group: 연령대
   encoding: utf-8-sig
   columns:
@@ -40,7 +39,6 @@ tables:
     count: 건수(건)
 - file: sex.csv
   url: https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007620854&fileDetailSn=1
-  source_url: https://www.data.go.kr/data/15106093/fileData.do
   group: 성별
   encoding: cp949
   columns:
