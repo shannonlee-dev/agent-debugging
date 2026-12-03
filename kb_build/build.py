@@ -41,9 +41,12 @@ def document(cfg, source):
                publisher='대한민국 정책브리핑', source_url=source['url'],
                license='공공누리 제1유형 (본문 텍스트)', retrieved_at=cfg['retrieved_at'])
     date = re.search(r"const regiDate = '([0-9.]+)'", html)[1]
+    body = soup.select_one('.view_cont')
+    if body is None:
+        raise ValueError(f"정책 뉴스 본문을 찾을 수 없음 {source['file']}")
     chunks = []
     block = ''
-    for para in paragraphs(soup.select_one('.view_cont')):
+    for para in paragraphs(body):
         if block and len(block) + len(para) + 1 > cfg['chunk_chars']:
             chunks.append(block)
             block = ''
