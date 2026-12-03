@@ -1,0 +1,10 @@
+[Pass] 청크 읽힘
+[Fail] 출처 필드
+[Fail] chunk_id 고유성
+[Pass] 문서 수
+[Pass] 표 규모
+[Pass] row_id 고유성
+[Fail] 숫자 열
+[Fail] manifest 해시
+documents=8 chunks=39 table_rows=128 numeric_columns=4
+exit=1

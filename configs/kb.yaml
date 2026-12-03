@@ -1,0 +1,50 @@
+raw: data/raw
+kb: data/kb
+retrieved_at: '2026-12-03'
+chunk_chars: 550
+documents:
+- file: 148827647.html
+  id: D148827647
+  url: https://www.korea.kr/news/policyNewsView.do?newsId=148827647
+- file: 148833247.html
+  id: D148833247
+  url: https://www.korea.kr/news/policyNewsView.do?newsId=148833247
+- file: 148885647.html
+  id: D148885647
+  url: https://www.korea.kr/news/policyNewsView.do?newsId=148885647
+- file: 148903343.html
+  id: D148903343
+  url: https://www.korea.kr/news/policyNewsView.do?newsId=148903343
+- file: 148940112.html
+  id: D148940112
+  url: https://www.korea.kr/news/policyNewsView.do?newsId=148940112
+- file: 148970816.html
+  id: D148970816
+  url: https://www.korea.kr/news/policyNewsView.do?newsId=148970816
+- file: 148970984.html
+  id: D148970984
+  url: https://www.korea.kr/news/policyNewsView.do?newsId=148970984
+- file: 148971463.html
+  id: D148971463
+  url: https://www.korea.kr/news/policyNewsView.do?newsId=148971463
+tables:
+- file: age.csv
+  url: https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007620846&fileDetailSn=1
+  source_url: https://www.data.go.kr/data/15106127/fileData.do
+  group: 연령대
+  encoding: utf-8-sig
+  columns:
+    group: 연령대
+    year: 년도
+    amount: 금액(억원)
+    count: 건수(건)
+- file: sex.csv
+  url: https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007620854&fileDetailSn=1
+  source_url: https://www.data.go.kr/data/15106093/fileData.do
+  group: 성별
+  encoding: cp949
+  columns:
+    group: 성별
+    year: 년도
+    amount: 금액(억 원)
+    count: 건수(건)

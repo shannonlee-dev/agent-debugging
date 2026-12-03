@@ -1,0 +1,17 @@
+{
+  "rule_version": 1,
+  "python": "3.12.3",
+  "libraries": {
+    "beautifulsoup4": "4.12.3",
+    "PyYAML": "6.0.1"
+  },
+  "documents": 8,
+  "chunks": 39,
+  "table_rows": 128,
+  "files": {
+    "chunks.jsonl": "6df2ce5abc9b9f1e7e5afcba9ee5936d6051a8f3b1e709bba6fd0e43331a2d10",
+    "documents.csv": "22c0f00213fb380a0a7dc912c8f3887a66dd68ff86a89e0b1b0c8f67ed35678e",
+    "policy_table.csv": "f67cb6083751cf5539d55b47f604166e6eafc1dd3f056f61e09966b55288ef28",
+    "table_schema.json": "8b01f2d4ddeb38011fb54394af15859e4a8ca47c62bee58efdd41a5c2294872b"
+  }
+}
