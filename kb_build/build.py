@@ -27,7 +27,7 @@ def paragraphs(body):
         if p.find(['p', 'div']):
             continue
         text = ' '.join(p.get_text(' ', strip=True).split())
-        if text and not any(t in text for t in ('문의', '@', '재배포', '사진=', '저작권자', 'ⓒ')):
+        if text:
             yield text
 
 

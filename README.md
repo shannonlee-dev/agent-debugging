@@ -33,7 +33,7 @@ $ cat outputs/kb_validate.log
 [Pass] row_id 고유성
 [Pass] 숫자 열
 [Pass] manifest 해시
-documents=8 chunks=39 table_rows=128 numeric_columns=4
+documents=8 chunks=41 table_rows=128 numeric_columns=4
 exit=0
 $ cat outputs/kb_invalid.log
 [Pass] 청크 읽힘
@@ -44,7 +44,7 @@ $ cat outputs/kb_invalid.log
 [Pass] row_id 고유성
 [Fail] 숫자 열
 [Fail] manifest 해시
-documents=8 chunks=39 table_rows=128 numeric_columns=4
+documents=8 chunks=41 table_rows=128 numeric_columns=4
 exit=1
 ```
 
