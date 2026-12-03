@@ -1,0 +1,5 @@
+{"question_id": "dry_run_q001", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "dry_run_q002", "final_value": 6269, "answer_text": "2024년 미소금융 40대의 지원 건수는 6,269건입니다.", "citations": ["R0087"], "abstained": false}
+{"question_id": "dry_run_q003", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "dry_run_q004", "final_value": 299, "answer_text": "2017년 미소금융 남성 지원 금액은 직전 연도인 2016년의 금액보다 299억원 많습니다.", "citations": ["R0111", "R0109"], "abstained": false}
+{"question_id": "dry_run_q005", "final_value": 7.4, "answer_text": "2020년 미소금융을 이용한 40대의 신용점수는 평균적으로 7.4% 증가했습니다.", "citations": ["query_table: dimension=40대, year=2020", "calculate: op=pct_change, values=[85.3, 91.7]"], "abstained": false}
