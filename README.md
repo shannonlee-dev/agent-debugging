@@ -5,6 +5,7 @@
 | 모듈 | 요구사항 | 담당자 |
 | --- | --- | --- |
 | 자료와 평가셋 | 1~3 | shannonlee-dev |
+| 에이전트와 실행 기록 | 4~5 | shannonlee-dev |
 
 ## 지식 베이스
 
@@ -79,3 +80,19 @@ $ cat outputs/check_gold.log
 [Pass] 파일 해시
 exit=0
 ```
+
+## 에이전트
+
+모델은 [Ollama](https://ollama.com) v0.13.5의 `qwen2.5:7b-instruct`(digest `845dbda0ea48`)이고, 결정적 설정 `temperature 0, seed 0, num_ctx 8192`로 호출한다(`configs/agent.yaml`). 다른 호스트를 쓰려면 `OLLAMA_HOST`를 지정한다. 모든 모델 호출은 `agent/model_client.py`를 거친다. 응답은 요청 SHA-256 이름으로 `outputs/llm_cache/`에 저장된다. `--replay`는 이 캐시만 읽고, 캐시가 없으면 `[CacheMiss]`를 출력하고 종료 코드 1로 끝난다.
+
+```bash
+ollama pull qwen2.5:7b-instruct
+python -m agent.run --config configs/agent.yaml --questions data/eval/questions_dry_run.jsonl --output outputs/dry_run
+python -m agent.run --config configs/agent.yaml --questions data/eval/questions_dry_run.jsonl --output outputs/dry_run --replay
+python -m agent.trace_view --trace outputs/dry_run/traces/dry_run_q001.jsonl
+```
+
+- 도구 3개의 명세는 `agent/tool_contracts.py`, 구현은 `agent/tools.py`에 있다. 오류가 나도 실행을 멈추지 않고 오류 코드를 결과로 돌려준다.
+- 검색은 KB 인덱스의 단어 일치에 희귀도 가중치를 더하는 한 가지 방식이며 k=4다.
+- 모델 호출은 질문당 최대 6번이다. 그 안에 답하지 않으면 답을 보류한다.
+- `--mode baseline`은 도구 없이 모델만으로 답한다.

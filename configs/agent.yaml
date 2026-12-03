@@ -1,0 +1,13 @@
+kb: data/kb
+max_steps: 6
+search:
+  method: token_idf  # 질문 단어가 든 청크마다 log(1 + 청크 수 / 그 단어가 든 청크 수)를 더함
+  k: 4
+model:
+  host: http://localhost:11434
+  name: qwen2.5:7b-instruct
+  params: {temperature: 0, seed: 0, num_ctx: 8192}
+prompt:
+  version: v1
+  agent: agent/prompts/agent_v1.txt
+  baseline: agent/prompts/baseline_v1.txt
