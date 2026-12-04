@@ -96,3 +96,4 @@ python -m agent.trace_view --trace outputs/dry_run/traces/dry_run_q001.jsonl
 - 검색은 KB 인덱스의 단어 일치에 희귀도 가중치를 더하는 한 가지 방식이며 k=4다.
 - 모델 호출은 질문당 최대 6번이다. 그 안에 답하지 않으면 답을 보류한다.
 - `--mode baseline`은 도구 없이 모델만으로 답한다.
+- 청크 크기(`chunk_chars`, 현재 550)는 평가 명령을 만든 뒤 dev 질문으로 값별로 비교할 예정이다.
