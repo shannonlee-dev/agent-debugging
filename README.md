@@ -25,25 +25,25 @@ python -m kb_build.validate --config configs/kb.yaml --input data/kb/invalid_cas
 
 ```text
 $ cat outputs/kb_validate.log
-[Pass] 청크 읽힘
-[Pass] 출처 필드
-[Pass] chunk_id 고유성
-[Pass] 문서 수
-[Pass] 표 규모
-[Pass] row_id 고유성
-[Pass] 숫자 열
-[Pass] manifest 해시
+[Pass] 청크 읽힘: 41개 중 읽지 못한 청크 0개
+[Pass] 출처 필드: 비어 있는 청크 0개
+[Pass] chunk_id 고유성: 중복 0개
+[Pass] 문서 수: documents=8
+[Pass] 표 규모: table_rows=128 numeric_columns=4
+[Pass] row_id 고유성: 중복 0개
+[Pass] 숫자 열: 숫자로 바꿀 수 없는 값 0개
+[Pass] manifest 해시: 어긋난 파일 0개
 documents=8 chunks=41 table_rows=128 numeric_columns=4
 exit=0
 $ cat outputs/kb_invalid.log
-[Pass] 청크 읽힘
-[Fail] 출처 필드
-[Fail] chunk_id 고유성
-[Pass] 문서 수
-[Pass] 표 규모
-[Pass] row_id 고유성
-[Fail] 숫자 열
-[Fail] manifest 해시
+[Pass] 청크 읽힘: 41개 중 읽지 못한 청크 0개
+[Fail] 출처 필드: 비어 있는 청크 1개
+[Fail] chunk_id 고유성: 중복 1개
+[Pass] 문서 수: documents=8
+[Pass] 표 규모: table_rows=128 numeric_columns=4
+[Pass] row_id 고유성: 중복 0개
+[Fail] 숫자 열: 숫자로 바꿀 수 없는 값 1개
+[Fail] manifest 해시: 어긋난 파일 1개 documents.csv
 documents=8 chunks=41 table_rows=128 numeric_columns=4
 exit=1
 ```
@@ -70,14 +70,14 @@ python -m agent_eval.check_gold --config configs/eval.yaml > outputs/check_gold.
 
 ```text
 $ cat outputs/check_gold.log
-[Pass] 질문·정답 ID
-[Pass] 질문 유형
-[Pass] 분할별 수량
-[Pass] 근거 ID
-[Pass] 계산과 허용 오차
-[Pass] 근거 없음 규칙
-[Pass] 질문 중복
-[Pass] 파일 해시
+[Pass] 질문·정답 ID: 실패 0개
+[Pass] 질문 유형: 실패 0개
+[Pass] 분할별 수량: 실패 0개
+[Pass] 근거 ID: 실패 0개
+[Pass] 계산과 허용 오차: 실패 0개
+[Pass] 근거 없음 규칙: 실패 0개
+[Pass] 질문 중복: 실패 0개
+[Pass] 파일 해시: 어긋난 파일 0개
 exit=0
 ```
 

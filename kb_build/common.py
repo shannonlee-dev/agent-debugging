@@ -45,6 +45,7 @@ def write_csv(path, rows):
 
 
 def report(checks):
-    for name, passed in checks.items():
-        print(f"[{'Pass' if passed else 'Fail'}] {name}")
-    return int(not all(checks.values()))
+    """checks: 항목 이름 -> (통과 여부, 세부 내용)"""
+    for name, (passed, detail) in checks.items():
+        print(f"[{'Pass' if passed else 'Fail'}] {name}: {detail}")
+    return int(not all(passed for passed, _ in checks.values()))
