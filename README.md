@@ -120,3 +120,21 @@ python -m agent_eval --config configs/eval.yaml --run outputs/eval_baseline --go
 | dev 개선 전 | 0.4 | 0.95 | 0.3125 | 0 / 0 / 11 |
 | eval 베이스라인 | 0.2 | 0.8 | 0.0 | 0 / 0 / 8 |
 | eval 개선 전 | 0.45 | 0.9 | 0.375 | 0 / 0 / 5 |
+
+## 원인 분류
+
+개선 전 dev와 eval의 틀린 질문 35개를 `docs/REPORT.md`의 기준으로 `outputs/rca/failure_analysis.csv`에 분류했다. dev 실패는 원인 5가지에 모두 걸친다.
+
+```bash
+python -m rca.check --config configs/rca.yaml
+```
+
+```text
+[Pass] 틀린 질문마다 분류 한 행: 누락 0개, 중복 또는 초과 0개
+[Pass] root_cause 값: 어긋난 질문 0개
+[Pass] evidence_step 존재: 어긋난 질문 0개
+[Pass] explanation 작성: 어긋난 질문 0개
+[Fail] analyst와 모듈 2 담당자 분리: 어긋난 질문 35개 dev_q001 dev_q002 dev_q004 dev_q005 dev_q006 dev_q007 dev_q009 dev_q013 dev_q014 dev_q016 dev_q018 dev_q019 dev_q021 dev_q022 dev_q024 dev_q025 dev_q026 dev_q027 dev_q028 dev_q029 dev_q031 dev_q033 dev_q036 dev_q039 eval_q001 eval_q003 eval_q006 eval_q008 eval_q009 eval_q010 eval_q011 eval_q012 eval_q016 eval_q018 eval_q019
+dev_causes=5 {'검색': 1, '도구 정의': 4, '계산': 4, '프롬프트': 10, '추론': 5} eval_causes=3 {'프롬프트': 5, '도구 정의': 3, '추론': 3}
+exit=1
+```

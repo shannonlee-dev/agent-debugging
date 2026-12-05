@@ -1,0 +1,6 @@
+analysis: outputs/rca/failure_analysis.csv
+readme: README.md
+runs:  # 분할별 개선 전 실행 폴더. 틀린 질문은 각 폴더의 failures.csv에 오른 질문
+  dev: outputs/dev_before
+  eval: outputs/eval_before
+causes: [검색, 추론, 계산, 프롬프트, 도구 정의]

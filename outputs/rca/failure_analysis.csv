@@ -1,0 +1,36 @@
+question_id,split,root_cause,evidence_step,explanation,analyst
+dev_q001,dev,검색,3,검색 결과에 같은 쪽의 c001만 오고 새희망홀씨 3000만원이 든 c002는 4위 안에 없음. 모델은 c001의 다른 수치 100을 답함(추론 동반),shannonlee-dev
+dev_q002,dev,도구 정의,3,명세의 값 범위 표기를 그대로 써 group='20대~30대'로 조회해 NO_ROWS. 이후 재시도 없이 보류(프롬프트 동반),shannonlee-dev
+dev_q004,dev,계산,9,2017년과 2016년 여성 금액은 맞게 얻었으나 diff 값 순서를 반대로 넣어 -148,shannonlee-dev
+dev_q005,dev,프롬프트,8,표에 승인율이 없는데 건수/금액 비율을 승인율로 만들어 답함. 근거 없음 질문에서 보류하지 않음,shannonlee-dev
+dev_q006,dev,프롬프트,2,문서 질문인데 search_docs를 부르지 않고 바로 보류함,shannonlee-dev
+dev_q007,dev,계산,4,R0104 금액 963억원을 얻었으나 질문 단위 만원으로 환산하지 않고 963을 답함,shannonlee-dev
+dev_q009,dev,계산,5,여성 전 연도 행을 받았으나 calculate 없이 453을 답함. 인용한 2021·2020년 값과도 맞지 않음(추론 동반),shannonlee-dev
+dev_q013,dev,도구 정의,3,year에 연도 목록을 넣어 NO_ROWS. filters가 값 하나씩만 받는다는 점을 명세에서 알지 못함,shannonlee-dev
+dev_q014,dev,계산,9,2022년과 2021년 여성 금액은 맞게 얻었으나 diff 값 순서를 반대로 넣어 35,shannonlee-dev
+dev_q016,dev,프롬프트,2,문서 질문인데 search_docs 대신 query_table(group 전체)을 부르고 NO_ROWS 뒤 검색 없이 보류함,shannonlee-dev
+dev_q018,dev,추론,4,year=2015 결과의 연령대 행과 성별 행을 모두 더함. 여성과 남성 두 행만 골라야 함,shannonlee-dev
+dev_q019,dev,프롬프트,2,첫 모델 호출이 빈 응답을 내 답을 해석하지 못하고 보류함,shannonlee-dev
+dev_q021,dev,프롬프트,2,문서 질문인데 search_docs를 부르지 않고 바로 보류함,shannonlee-dev
+dev_q022,dev,프롬프트,4,answer_text에는 70대라고 썼으나 final_value에 물은 연령대가 아닌 평균 금액 1435.19를 넣음,shannonlee-dev
+dev_q024,dev,추론,4,기사 속 '2020년말 기준'을 보고 2020년으로 조회함. 개편방안 발표 연도는 기사 게시 연도인 2021년,shannonlee-dev
+dev_q025,dev,추론,4,바꿔드림론 한도는 자료에 없는데 임차보증금 대출 2000만원을 바꿔드림론 한도로 착각해 답함,shannonlee-dev
+dev_q026,dev,프롬프트,2,문서 질문인데 search_docs를 부르지 않고 바로 보류함,shannonlee-dev
+dev_q027,dev,도구 정의,3,명세의 값 범위 표기를 그대로 써 group='20대~30대'로 조회해 NO_ROWS,shannonlee-dev
+dev_q028,dev,도구 정의,3,명세의 값 범위 표기를 그대로 써 group='20대~70대'로 조회해 NO_ROWS,shannonlee-dev
+dev_q029,dev,추론,5,20대 전 연도 행을 받았으나 2021·2020년이 아닌 다른 값 147과 121로 계산함,shannonlee-dev
+dev_q031,dev,프롬프트,2,문서 질문인데 search_docs를 부르지 않고 바로 보류함,shannonlee-dev
+dev_q033,dev,추론,4,year=2018 결과의 연령대 행과 성별 행을 모두 더함. 여성과 남성 두 행만 골라야 함,shannonlee-dev
+dev_q036,dev,프롬프트,2,문서 질문인데 search_docs를 부르지 않고 바로 보류함,shannonlee-dev
+dev_q039,dev,프롬프트,2,첫 모델 호출이 빈 응답을 내 답을 해석하지 못하고 보류함,shannonlee-dev
+eval_q001,eval,프롬프트,2,문서 질문인데 search_docs를 부르지 않고 바로 보류함,shannonlee-dev
+eval_q003,eval,도구 정의,3,group에 40대·50대 목록을 넣어 NO_ROWS. filters가 값 하나씩만 받는다는 점을 명세에서 알지 못함,shannonlee-dev
+eval_q006,eval,프롬프트,2,문서 질문인데 search_docs를 부르지 않고 바로 보류함,shannonlee-dev
+eval_q008,eval,추론,4,year=2021 결과의 연령대 행과 성별 행을 모두 더함. 여성과 남성 두 행만 골라야 함,shannonlee-dev
+eval_q009,eval,추론,2,검색 결과를 보기 전에 연도를 2023으로 정해 조회함. 개편안 발표 연도는 2021년. calculate 없이 답함(계산 동반),shannonlee-dev
+eval_q010,eval,추론,4,자치구별 평균 소득은 자료에 없는데 건당 평균 금액을 평균 소득으로 착각해 답함,shannonlee-dev
+eval_q011,eval,프롬프트,2,문서 질문인데 search_docs를 부르지 않고 바로 보류함,shannonlee-dev
+eval_q012,eval,도구 정의,3,명세의 값 범위 표기를 그대로 써 group='20대~30대'로 조회해 NO_ROWS,shannonlee-dev
+eval_q016,eval,프롬프트,2,문서 질문인데 search_docs를 부르지 않고 바로 보류함,shannonlee-dev
+eval_q018,eval,도구 정의,3,group에 40대·50대 목록을 넣어 NO_ROWS. filters가 값 하나씩만 받는다는 점을 명세에서 알지 못함,shannonlee-dev
+eval_q019,eval,프롬프트,2,첫 모델 호출이 빈 응답을 내 답을 해석하지 못하고 보류함,shannonlee-dev
