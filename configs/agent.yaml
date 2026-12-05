@@ -8,6 +8,6 @@ model:
   name: qwen2.5:7b-instruct
   params: {temperature: 0, seed: 0, num_ctx: 8192, num_predict: 512}  # num_predict: 응답 길이 상한(끝없는 반복 생성 방지)
 prompt:
-  version: v1
-  agent: agent/prompts/agent_v1.txt
+  version: v2
+  agent: agent/prompts/agent_v2.txt
   baseline: agent/prompts/baseline_v1.txt

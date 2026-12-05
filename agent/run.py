@@ -14,6 +14,7 @@ from agent.tool_contracts import TOOLS
 from agent.tools import Tools
 from kb_build.common import dump, jsonl, write_lines
 
+NUDGE = '아직 도구를 부르지 않았다. 근거는 도구 결과뿐이니 search_docs나 query_table을 먼저 불러 확인한 뒤 답한다.'
 ABSTAIN = dict(final_value=None, answer_text='자료에 근거가 없어 답하지 않습니다.', citations=[], abstained=True)
 
 
@@ -47,7 +48,7 @@ def solve(question, client, tools, cfg, prompt, baseline):
     trace = Trace(question['question_id'])
     trace.add(trace.start(), 'question', text=question['question'])
     messages = [{'role': 'system', 'content': prompt}, {'role': 'user', 'content': question['question']}]
-    answer = ABSTAIN
+    answer, used_tool, nudged = ABSTAIN, False, False
     for _ in range(cfg['max_steps']):
         began = trace.start()
         message, fields = client.chat(messages, None if baseline else TOOLS)
@@ -56,8 +57,13 @@ def solve(question, client, tools, cfg, prompt, baseline):
         trace.add(began, 'model_call', prompt_version=cfg['prompt']['version'], **fields,
                   requested=','.join(names) or 'answer')
         if not calls:
-            answer = parse_answer(message.get('content') or '')
-            break
+            if baseline or used_tool or nudged:
+                answer = parse_answer(message.get('content') or '')
+                break
+            nudged = True  # 도구 결과 없이 답하면 한 번 되묻는다
+            messages += [{'role': 'assistant', 'content': message.get('content') or ''}, {'role': 'user', 'content': NUDGE}]
+            continue
+        used_tool = True
         messages.append({'role': 'assistant', 'content': message.get('content') or '',  # 무작위 호출 id 제외
                          'tool_calls': [{'function': c['function']} for c in calls]})
         for call, name in zip(calls, names):

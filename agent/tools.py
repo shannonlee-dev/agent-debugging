@@ -42,10 +42,10 @@ class Tools:
         if not isinstance(filters, dict) or not isinstance(columns, list) or \
                 not set(filters) | set(columns) <= set(self.rows[0]):
             return {'error': 'UNKNOWN_COLUMN'}
-        want = {key: str(int(v) if isinstance(v, float) and v.is_integer() else v)
-                for key, v in filters.items()}
+        want = {key: {str(int(x) if isinstance(x, float) and x.is_integer() else x)
+                      for x in (v if isinstance(v, list) else [v])} for key, v in filters.items()}
         rows = [{'row_id': r['row_id'], **{c: r[c] for c in columns}} for r in self.rows
-                if all(r[key] == v for key, v in want.items())]
+                if all(r[key] in v for key, v in want.items())]
         return rows or {'error': 'NO_ROWS'}
 
     def calculate(self, op=None, values=None, **_):

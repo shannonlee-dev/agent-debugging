@@ -8,7 +8,7 @@ CONTRACTS = {
         output='list[{chunk_id: str, score: float, text: str}] 점수 내림차순 상위 k개',
         errors={'EMPTY_QUERY': 'query가 빈 문자열'}),
     'query_table': dict(
-        inputs={'filters': 'dict[열, 값] (값이 같은 행)', 'columns': 'list[str] (생략하면 전체 열)'},
+        inputs={'filters': 'dict[열, 값 또는 값 목록] (값이 같거나 목록 중 하나와 같은 행)', 'columns': 'list[str] (생략하면 전체 열)'},
         output='list[{row_id: str, <요청 열>: str}]',
         errors={'UNKNOWN_COLUMN': '표에 없는 열', 'NO_ROWS': '조건에 맞는 행 없음'}),
     'calculate': dict(
@@ -27,15 +27,16 @@ TOOLS = [
     {'type': 'function', 'function': {
         'name': 'query_table',
         'description': ('서민금융진흥원 미소금융 연간 대출실적 표에서 filters와 값이 같은 행을 반환한다. '
-                        '열: dimension(연령대 또는 성별), group(20대~70대, 남성, 여성), year(2010~2025), '
-                        'amount(지원 금액, 억원), count(지원 건수, 건), mean_amount(건당 평균 금액, 만원).'),
+                        '열: dimension(연령대 또는 성별), group(20대, 30대, 40대, 50대, 60대, 70대, 남성, 여성 중 하나), '
+                        'year(2010~2025), amount(지원 금액, 억원), count(지원 건수, 건), mean_amount(건당 평균 금액, 만원). '
+                        'filters의 값은 하나 또는 목록이며, 목록이면 그중 하나와 같은 행을 모두 돌려준다.'),
         'parameters': {'type': 'object', 'required': ['filters'],
-                       'properties': {'filters': {'type': 'object', 'description': '예: {"year": 2019, "group": "40대"}'},
+                       'properties': {'filters': {'type': 'object', 'description': '예: {"year": 2019, "group": ["40대", "50대"]}'},
                                       'columns': {'type': 'array', 'items': {'type': 'string'}}}}}},
     {'type': 'function', 'function': {
         'name': 'calculate',
-        'description': ('values를 계산한다. diff=첫째-둘째, ratio=첫째/둘째, '
-                        'pct_change=(둘째-첫째)/첫째*100, sum, mean.'),
+        'description': ('values를 계산한다. diff=첫째-둘째("A에서 B를 빼면"은 [A, B]), ratio=첫째/둘째, '
+                        'pct_change=(둘째-첫째)/첫째*100([이전, 이후]), sum, mean.'),
         'parameters': {'type': 'object', 'required': ['op', 'values'],
                        'properties': {'op': {'type': 'string', 'enum': list(OPS)},
                                       'values': {'type': 'array', 'items': {'type': 'number'}}}}}},
