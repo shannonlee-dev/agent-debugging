@@ -1,0 +1,16 @@
+{
+  "command": "python -m agent.run --config configs/agent.yaml --questions data/eval/questions_eval.jsonl --output outputs/eval_after",
+  "config": "configs/agent.yaml",
+  "inputs": [
+    "data/eval/questions_eval.jsonl",
+    "configs/agent.yaml",
+    "agent/prompts/agent_v2.txt",
+    "data/kb/chunks.jsonl",
+    "data/kb/index/postings.json",
+    "data/kb/policy_table.csv"
+  ],
+  "outputs": [
+    "outputs/eval_after/answers.jsonl",
+    "outputs/eval_after/traces"
+  ]
+}

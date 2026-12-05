@@ -1,0 +1,109 @@
+{
+  "before": {
+    "answer_accuracy": 0.45,
+    "groundedness": 0.9,
+    "calc_accuracy": 0.375,
+    "by_qtype": {
+      "document_fact": {
+        "n": 4,
+        "answer_accuracy": 0.0,
+        "groundedness": 1.0
+      },
+      "table_lookup": {
+        "n": 4,
+        "answer_accuracy": 0.75,
+        "groundedness": 1.0
+      },
+      "table_calc": {
+        "n": 4,
+        "answer_accuracy": 0.25,
+        "groundedness": 1.0,
+        "calc_accuracy": 0.25
+      },
+      "doc_plus_calc": {
+        "n": 4,
+        "answer_accuracy": 0.5,
+        "groundedness": 0.75,
+        "calc_accuracy": 0.5
+      },
+      "no_evidence": {
+        "n": 4,
+        "answer_accuracy": 0.75,
+        "groundedness": 0.75,
+        "abstain_accuracy": 0.75
+      }
+    },
+    "failures_by_cause": {
+      "검색": 0,
+      "추론": 3,
+      "계산": 0,
+      "프롬프트": 5,
+      "도구 정의": 3
+    }
+  },
+  "after": {
+    "answer_accuracy": 0.6,
+    "groundedness": 0.95,
+    "calc_accuracy": 0.375,
+    "by_qtype": {
+      "document_fact": {
+        "n": 4,
+        "answer_accuracy": 0.25,
+        "groundedness": 1.0
+      },
+      "table_lookup": {
+        "n": 4,
+        "answer_accuracy": 1.0,
+        "groundedness": 1.0
+      },
+      "table_calc": {
+        "n": 4,
+        "answer_accuracy": 0.75,
+        "groundedness": 0.75,
+        "calc_accuracy": 0.75
+      },
+      "doc_plus_calc": {
+        "n": 4,
+        "answer_accuracy": 0.0,
+        "groundedness": 1.0,
+        "calc_accuracy": 0.0
+      },
+      "no_evidence": {
+        "n": 4,
+        "answer_accuracy": 1.0,
+        "groundedness": 1.0,
+        "abstain_accuracy": 1.0
+      }
+    },
+    "failures_by_cause": {
+      "검색": 0,
+      "추론": 1,
+      "계산": 3,
+      "프롬프트": 4,
+      "도구 정의": 0
+    }
+  },
+  "regressions": [
+    "eval_q004",
+    "eval_q014"
+  ],
+  "gates": [
+    {
+      "name": "rca_coverage",
+      "passed": true
+    },
+    {
+      "name": "comparison_valid",
+      "passed": true
+    }
+  ],
+  "improvement": {
+    "accuracy_not_lower": true,
+    "reduced_causes": [
+      "추론",
+      "프롬프트",
+      "도구 정의"
+    ]
+  },
+  "passed": true
+}

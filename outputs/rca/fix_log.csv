@@ -1,0 +1,6 @@
+fix_id,changed_at,root_cause,change,basis_questions,code_commit
+F1,2026-12-05T06:09:57Z,프롬프트,"프롬프트 v2에 문서 질문은 search_docs부터 부르기, final_value에 물은 값 넣기, 도구 결과에 없는 항목은 보류, citations에는 ID만 넣기를 지시. 도구를 부르지 않고 답하면 한 번 되묻도록 에이전트 루프 수정",dev_q005;dev_q006;dev_q016;dev_q019;dev_q021;dev_q022;dev_q026;dev_q031;dev_q036;dev_q039,6c51ca8
+F2,2026-12-05T06:09:57Z,도구 정의,"query_table 설명의 group 값을 20대~70대 범위 대신 하나씩 적고, filters 값에 목록을 허용해 목록 중 하나와 같은 행을 돌려줌",dev_q002;dev_q013;dev_q027;dev_q028,6c51ca8
+F3,2026-12-05T06:09:57Z,계산,"calculate 설명에 diff(""A에서 B를 빼면""은 [A, B])와 pct_change([이전, 이후])의 값 순서를 적고, 프롬프트에 단위 환산(1억원 = 10000만원)을 지시",dev_q004;dev_q007;dev_q009;dev_q014,6c51ca8
+F4,2026-12-05T06:09:57Z,추론,"프롬프트에 성별·연령대 질문은 해당 dimension 행만 쓰기, 발표 연도는 검색 결과 청크 맨 앞 날짜의 연도로 읽기를 지시",dev_q018;dev_q024;dev_q029;dev_q033,6c51ca8
+F5,2026-12-05T06:11:35Z,계산,"개선 전 eval에는 계산 실패가 없었고 개선 후 3건(eval_q004, eval_q014, eval_q019)이 생겨 감소하지 않음. F3은 calculate를 부를 때의 값 순서만 바로잡고, 모델이 calculate 없이 직접 빼는 경우는 막지 못해 부호를 놓침. 다음 조치 후보는 계산 유형에서 calculate 결과 없이 답하면 되묻는 것",dev_q004;dev_q007;dev_q009;dev_q014,6c51ca8

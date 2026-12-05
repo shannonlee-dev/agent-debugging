@@ -1,0 +1,40 @@
+{"question_id": "dev_q001", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q002", "final_value": 1203, "answer_text": "2012년 미소금융의 20대 지원 건수는 1203건입니다.", "citations": ["R0013"], "abstained": false}
+{"question_id": "dev_q003", "final_value": 0.9497, "answer_text": "2012년 여성 지원 건수는 같은 해 남성 지원 건수의 0.9497배입니다.", "citations": ["R0101", "R0102"], "abstained": false}
+{"question_id": "dev_q004", "final_value": -148, "answer_text": "2017년 미소금융 여성 지원 금액은 직전 연도인 2016년의 금액보다 148억원 증가했습니다.", "citations": ["R0110", "R0112"], "abstained": false}
+{"question_id": "dev_q005", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q006", "final_value": 31, "answer_text": "2017년 청년·대학생 임차보증금 상품의 군필자 연령 상한은 만 31세였습니다.", "citations": ["D148833247#c001"], "abstained": false}
+{"question_id": "dev_q007", "final_value": 963, "answer_text": "2013년 미소금융 여성의 지원 금액은 963만원입니다.", "citations": ["R0104"], "abstained": false}
+{"question_id": "dev_q008", "final_value": 210.08, "answer_text": "2013년 미소금융에서 30대의 지원 건수는 20대보다 210.08% 더 많습니다.", "citations": ["R0019", "R0020"], "abstained": false}
+{"question_id": "dev_q009", "final_value": -178, "answer_text": "2021년 미소금융 여성 지원 금액은 1055억원으로, 직전 연도인 2020년의 금액 1233억원에서 뺀 값은 -178억원입니다.", "citations": ["R0118", "R0120"], "abstained": false}
+{"question_id": "dev_q010", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q011", "final_value": "햇살론15", "answer_text": "2021년 개편에서 햇살론17의 명칭은 햇살론15로 변경되었습니다.", "citations": ["D148885647#c002"], "abstained": false}
+{"question_id": "dev_q012", "final_value": 1189.46, "answer_text": "2014년 미소금융 40대의 건당 평균 지원 금액은 1189.46만원입니다.", "citations": ["R0027"], "abstained": false}
+{"question_id": "dev_q013", "final_value": 199.8, "answer_text": "2010년부터 2014년까지 미소금융 70대 지원 건수의 연평균은 약 200건입니다.", "citations": ["R0006", "R0012", "R0018", "R0024", "R0030"], "abstained": false}
+{"question_id": "dev_q014", "final_value": 35, "answer_text": "2022년 여성 지원 금액이 2021년 여성 지원 금액보다 35억원 적습니다.", "citations": ["R0120", "R0122"], "abstained": false}
+{"question_id": "dev_q015", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q016", "final_value": 4.7, "answer_text": "2024년 연간 정책서민금융 공급 실적은 4.7조 원입니다.", "citations": ["D148971463#c002"], "abstained": false}
+{"question_id": "dev_q017", "final_value": 15587, "answer_text": "2015년 미소금융 남성의 지원 건수는 15,587건입니다.", "citations": ["R0107"], "abstained": false}
+{"question_id": "dev_q018", "final_value": 14176, "answer_text": "2015년 미소금융에서 여성과 남성 지원 건수의 합은 14,176건입니다.", "citations": ["R0031", "R0032", "R0033", "R0034", "R0035", "R0036", "R0107", "R0108"], "abstained": false}
+{"question_id": "dev_q019", "final_value": 41, "answer_text": "2025년 미소금융 여성 지원 금액에서 2024년 같은 집단의 금액을 뺀 결과는 41 억원입니다.", "citations": ["D148940112#c001", "R0126"], "abstained": false}
+{"question_id": "dev_q020", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q021", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q022", "final_value": "70대", "answer_text": "2016년 미소금융에서 건당 평균 지원 금액이 가장 높은 연령대는 70대입니다.", "citations": ["R0110"], "abstained": false}
+{"question_id": "dev_q023", "final_value": -3241, "answer_text": "20대 지원 건수는 30대 지원 건수보다 3,241건 적습니다.", "citations": ["R0037", "R0038"], "abstained": false}
+{"question_id": "dev_q024", "final_value": 347586, "answer_text": "2021년 미소금융 남성 지원 건수에서 직전 연도 같은 집단의 건수를 뺀 결과는 347,586건입니다.", "citations": ["R0119"], "abstained": false}
+{"question_id": "dev_q025", "final_value": 500, "answer_text": "2017년 서민·취약계층 지원 강화 방안에서 바꿔드림론의 확대 후 지원한도는 500만원입니다.", "citations": ["D148827647#c001"], "abstained": false}
+{"question_id": "dev_q026", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q027", "final_value": 930.05, "answer_text": "2017년 미소금융 20대의 건당 평균 지원 금액은 930.05만원입니다.", "citations": ["R0043"], "abstained": false}
+{"question_id": "dev_q028", "final_value": 3925, "answer_text": "2017년 미소금융 20대부터 70대까지 연령대별 지원 금액을 모두 더하면 3925 억원입니다.", "citations": ["R0043", "R0044", "R0045", "R0046", "R0047", "R0048"], "abstained": false}
+{"question_id": "dev_q029", "final_value": 84, "answer_text": "2021년 미소금융 20대 지원 금액에서 2020년 같은 집단의 금액을 뺀 결과는 84 억원입니다.", "citations": ["R0067", "R0061"], "abstained": false}
+{"question_id": "dev_q030", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q031", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q032", "final_value": 10928, "answer_text": "2018년 미소금융 여성의 지원 건수는 10,928건입니다.", "citations": ["R0114"], "abstained": false}
+{"question_id": "dev_q033", "final_value": 5776, "answer_text": "2018년 미소금융에서 여성과 남성 지원 건수의 합은 5,776건입니다.", "citations": ["R0049", "R0050"], "abstained": false}
+{"question_id": "dev_q034", "final_value": -11.4, "answer_text": "2021년 20대 지원 건수는 직전 연도 대비 약 11.4% 감소했습니다.", "citations": ["R0067", "R0061"], "abstained": false}
+{"question_id": "dev_q035", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q036", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q037", "final_value": 915, "answer_text": "2019년 미소금융 40대의 지원 금액은 915 억원입니다.", "citations": ["R0057"], "abstained": false}
+{"question_id": "dev_q038", "final_value": -1372, "answer_text": "20대 지원 건수는 30대 지원 건수보다 1372건 적습니다.", "citations": ["R0055", "R0056"], "abstained": false}
+{"question_id": "dev_q039", "final_value": 10, "answer_text": "20대 지원 금액 차이는 10억원입니다.", "citations": ["D148940112#c001", "R0085", "R0091"], "abstained": false}
+{"question_id": "dev_q040", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}

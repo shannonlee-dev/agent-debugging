@@ -1,0 +1,20 @@
+{"question_id": "eval_q001", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q002", "final_value": 1085.57, "answer_text": "2020년 미소금융 남성의 건당 평균 지원 금액은 1085.57만원입니다.", "citations": ["R0117"], "abstained": false}
+{"question_id": "eval_q003", "final_value": 9563, "answer_text": "2020년 미소금융에서 40대와 50대 두 집단의 지원 건수 산술평균은 9,563건입니다.", "citations": ["R0063", "R0064"], "abstained": false}
+{"question_id": "eval_q004", "final_value": 5.88, "answer_text": "2017년 미소금융 40대 지원 금액에서 직전 연도 같은 집단의 금액을 뺀 결과는 5.88 억원입니다.", "citations": ["D148827647#c001"], "abstained": false}
+{"question_id": "eval_q005", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q006", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q007", "final_value": 4721, "answer_text": "2021년 미소금융 60대의 지원 건수는 4721건입니다.", "citations": ["R0071"], "abstained": false}
+{"question_id": "eval_q008", "final_value": 10310, "answer_text": "2021년 미소금융에서 여성과 남성 지원 건수의 합은 10,310건입니다.", "citations": ["R0067", "R0068"], "abstained": false}
+{"question_id": "eval_q009", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q010", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q011", "final_value": "서민금융진흥원", "answer_text": "2025년 징검다리론 개편안에서 자체 심사를 거쳐 이용자를 추천하는 기관은 서민금융진흥원입니다.", "citations": ["D148940112#c003"], "abstained": false}
+{"question_id": "eval_q012", "final_value": 146, "answer_text": "2022년 미소금융 20대의 지원 금액은 146억원입니다.", "citations": ["R0073"], "abstained": false}
+{"question_id": "eval_q013", "final_value": -2380, "answer_text": "20대 지원 건수는 30대 지원 건수보다 2,380건 적습니다.", "citations": ["R0073", "R0074"], "abstained": false}
+{"question_id": "eval_q014", "final_value": 58, "answer_text": "2022년 미소금융 40대 지원 금액은 790억원이고, 직전 연도인 2021년의 지원 금액은 848억원이므로 차이는 58억원입니다.", "citations": ["R0075", "R0069"], "abstained": false}
+{"question_id": "eval_q015", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q016", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q017", "final_value": 1039.12, "answer_text": "2023년 미소금융 여성의 건당 평균 지원 금액은 1039.12 만원입니다.", "citations": ["R0124"], "abstained": false}
+{"question_id": "eval_q018", "final_value": 7613, "answer_text": "2023년 미소금융에서 40대와 50대 두 집단의 지원 건수 산술평균은 7613건입니다.", "citations": ["R0081", "R0082"], "abstained": false}
+{"question_id": "eval_q019", "final_value": 90, "answer_text": "40대의 지원 금액 차이는 90억원입니다.", "citations": ["R0087", "R0093"], "abstained": false}
+{"question_id": "eval_q020", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}

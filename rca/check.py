@@ -42,7 +42,8 @@ def check(cfg):
         'root_cause 값': (not bad_cause, detail(bad_cause)),
         'evidence_step 존재': (not bad_step, detail(bad_step)),
         'explanation 작성': (not empty, detail(empty)),
-        'analyst와 모듈 2 담당자 분리': (not same, detail(same)),
+        'analyst와 모듈 2 담당자 분리': (not same, f"분석자 {', '.join(sorted({r['analyst'] for r in rows}))}, "
+                                               f'모듈 2 담당자 {owner}'),
     })
     by_split = {s: Counter(r['root_cause'] for r in rows if r['split'] == s) for s in cfg['runs']}
     print(' '.join(f"{s}_causes={len(c)} {dict(c)}" for s, c in by_split.items()))

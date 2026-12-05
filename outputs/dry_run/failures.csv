@@ -1,0 +1,5 @@
+question_id,qtype,flags,answer_text
+dry_run_q001,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dry_run_q003,table_calc,wrong_answer;calc_mismatch,"2024년 미소금융에서 여성과 남성 지원 건수의 합은 50,184건입니다."
+dry_run_q004,doc_plus_calc,calc_mismatch,"2017년 미소금융 남성 지원 금액은 2417억원이고, 직전 연도인 2016년에는 2118억원이었으므로 차이는 299억원입니다."
+dry_run_q005,no_evidence,wrong_answer;not_grounded,2020년 미소금융을 이용한 40대의 신용점수 평균은 전년 대비 약 36.13 점 증가했습니다.

@@ -1,0 +1,154 @@
+{
+ "model": "qwen2.5:7b-instruct@845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b-instruct",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답한다. 근거는 도구 결과뿐이다.\n- search_docs: 정책 기사 검색. 기사, 방안, 예산안, 설명자료에 관한 질문은 답하거나 보류하기 전에 반드시 먼저 부른다.\n- query_table: 미소금융 대출실적 표 조회\n- calculate: 계산. 표 값을 계산할 때는 반드시 이 도구를 쓴다.\n\n도구 결과를 고를 때:\n- 성별을 묻으면 dimension이 성별인 행만, 연령대를 묻으면 연령대인 행만 쓴다.\n- 방안이나 개편안이 발표된 해는 검색 결과 청크 맨 앞 날짜의 연도다. 본문 속 다른 연도와 헷갈리지 않는다.\n- 질문의 단위가 표의 단위와 다르면 환산해 답한다(1억원 = 10000만원).\n\n답할 준비가 되면 도구를 부르지 말고 아래 JSON 하나만 출력한다. final_value에는 질문이 묻는 값 자체(숫자, 또는 집단 이름 같은 짧은 문자열)를 넣는다.\n{\"final_value\": 숫자 또는 짧은 문자열, \"answer_text\": \"한 문장 답\", \"citations\": [\"근거 chunk_id 또는 row_id\"], \"abstained\": false}\ncitations에는 도구 결과에 나온 chunk_id(예: D148827647#c002)나 row_id(예: R0013)만 그대로 넣는다.\n도구 결과에 질문이 묻는 항목이 그대로 없으면 비슷한 값으로 대신하거나 계산으로 만들지 말고 보류한다.\n{\"final_value\": null, \"answer_text\": \"자료에 근거가 없어 답하지 않습니다.\", \"citations\": [], \"abstained\": true}\n"
+   },
+   {
+    "role": "user",
+    "content": "햇살론17 명칭을 바꾸기로 한 개편안이 발표된 해를 기사에서 찾으세요. 그해 미소금융 20대 지원 금액에서 직전 연도 같은 집단의 금액을 빼면 몇 억원인가요?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "index": 0,
+       "name": "search_docs",
+       "arguments": {
+        "query": "햇살론17 개편안 발표"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_name": "search_docs",
+    "content": "[{\"chunk_id\": \"D148885647#c001\", \"score\": 3.0681, \"text\": \"2021.03.30 햇살론 금리인하 등 서민금융 개편…법정 최고금리 인하 후속 조치 — 정부가 최고금리 인하에 따른 후속조치로 햇살론17 금리를 인하하고, 3000억원 규모로 대환대출 상품을 공급한다. 금융위원회는 30일 이같은 내용을 담은 ‘정책서민금융 공급체계 개편방안’을 발표했다. 오는 7월 7일부터 법정 최고금리가 연 24%에서 20%로 인하되는데 따른 후속 조치다. ◆ 정책서민금융 안전망 확충 정부는 정책서민금융 안전망을 대폭 확충하기 위해 20% 초과대출 대환상품(안전망 대출Ⅱ)을 한시적으로 공급한다. 최고금리 인하일(2021.7월) 이전에 연 20% 초과 고금리대출을 1년 이상 이용 중 또는 만기가 6개월 이내로 임박하며, 정상 상환중인 저소득·저신용자를 대상으로 서민금융통합지원센터 특례보증(국민행복기금 100% 보증) 진행 후 은행에서 대출한다. 20%미만의 금리를 적용하되 기존 고금리 대체상품이므로 일정수준 이상의 금리를 적용한다. 최대 2000만원 내 고금리 대환대상으로 확인된 잔액범위에서 3·5년 원리금 균등분할 상환한다. 최고금리 인하 시기인 2021년 하반기부터 3000억원을 공급하며 추후 수요 등을 감안해 공급량 조절한다.\"}, {\"chunk_id\": \"D148885647#c002\", \"score\": 3.0681, \"text\": \"2021.03.30 햇살론 금리인하 등 서민금융 개편…법정 최고금리 인하 후속 조치 — 햇살론17 금리를 최고금리 인하에 따른 금리 하락을 반영해 15.9%로 2%p 인하하고 이후 시장상황을 보아가며 금리 추가인하 검토한다. 다만, 금리를 과도하게 인하할 경우 오히려 최저신용층(과거 7등급이하 67.0%이용)의 햇살론17 상품 이용이 어려워질 가능성도 있다. 금리인하에 따라 기존 햇살론17 명칭을 햇살론15으로 변경한다. 또한, 현재 3년 만기대출을 성실상환하는 경우 연 2.5%p씩, 5년 만기대출 성실상환시 연 1%p씩 금리인하 인센티브를 제공 중인데, 앞으로는 정상상환 유인을 강화하기 위해 성실상환 시 매년 금리 인하폭을 0.5%p씩 확대(3년: 2.5→3.0%p, 5년: 1.0→1.5%p)한다. 제도권 금융 이용이 어려운 청년층을 지원하는 햇살론 유스 공급을 당초 계획보다 대폭 확대(2021년중 1400억원 →2400억원)한다. 또한, 특례지원으로 긴급한 자금수요에 대응할 수 있도록 신규이용자에 한해 500만원을 일시에 지원한다. 저신용·저소득자 지원 강화를 위한 근로자햇살론 운영을 개선하기 위해서는 먼저, 채무조정 성실상환자 지원 요건을 완화한다.\"}]"
+   }
+  ],
+  "options": {
+   "temperature": 0,
+   "seed": 0,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "stream": false,
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_docs",
+     "description": "서민·청년 금융 지원 정책 기사에서 질문과 관련된 청크를 찾는다.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "query"
+      ],
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "검색어"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "query_table",
+     "description": "서민금융진흥원 미소금융 연간 대출실적 표에서 filters와 값이 같은 행을 반환한다. 열: dimension(연령대 또는 성별), group(20대, 30대, 40대, 50대, 60대, 70대, 남성, 여성 중 하나), year(2010~2025), amount(지원 금액, 억원), count(지원 건수, 건), mean_amount(건당 평균 금액, 만원). filters의 값은 하나 또는 목록이며, 목록이면 그중 하나와 같은 행을 모두 돌려준다.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "filters"
+      ],
+      "properties": {
+       "filters": {
+        "type": "object",
+        "description": "예: {\"year\": 2019, \"group\": [\"40대\", \"50대\"]}"
+       },
+       "columns": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "description": "values를 계산한다. diff=첫째-둘째(\"A에서 B를 빼면\"은 [A, B]), ratio=첫째/둘째, pct_change=(둘째-첫째)/첫째*100([이전, 이후]), sum, mean.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "op",
+       "values"
+      ],
+      "properties": {
+       "op": {
+        "type": "string",
+        "enum": [
+         "sum",
+         "mean",
+         "diff",
+         "ratio",
+         "pct_change"
+        ]
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "model": "qwen2.5:7b-instruct",
+  "created_at": "2026-12-05T06:09:00.38861593Z",
+  "message": {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_qsnr1bwe",
+     "function": {
+      "index": 0,
+      "name": "query_table",
+      "arguments": {
+       "filters": {
+        "group": [
+         "20대"
+        ],
+        "year": 2021
+       }
+      }
+     }
+    }
+   ]
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1248096359,
+  "load_duration": 79682174,
+  "prompt_eval_count": 2041,
+  "prompt_eval_duration": 410017124,
+  "eval_count": 36,
+  "eval_duration": 691620236
+ }
+}

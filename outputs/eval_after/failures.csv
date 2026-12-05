@@ -1,0 +1,9 @@
+question_id,qtype,flags,answer_text
+eval_q001,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+eval_q004,doc_plus_calc,wrong_answer;calc_mismatch,2017년 미소금융 40대 지원 금액에서 직전 연도 같은 집단의 금액을 뺀 결과는 5.88 억원입니다.
+eval_q006,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+eval_q008,table_calc,wrong_answer;not_grounded;calc_mismatch,"2021년 미소금융에서 여성과 남성 지원 건수의 합은 10,310건입니다."
+eval_q009,doc_plus_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+eval_q014,doc_plus_calc,wrong_answer;calc_mismatch,"2022년 미소금융 40대 지원 금액은 790억원이고, 직전 연도인 2021년의 지원 금액은 848억원이므로 차이는 58억원입니다."
+eval_q016,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+eval_q019,doc_plus_calc,wrong_answer;calc_mismatch,40대의 지원 금액 차이는 90억원입니다.

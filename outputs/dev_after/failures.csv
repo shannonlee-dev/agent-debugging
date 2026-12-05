@@ -1,0 +1,19 @@
+question_id,qtype,flags,answer_text
+dev_q001,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q004,doc_plus_calc,wrong_answer;calc_mismatch,2017년 미소금융 여성 지원 금액은 직전 연도인 2016년의 금액보다 148억원 증가했습니다.
+dev_q007,table_lookup,wrong_answer,2013년 미소금융 여성의 지원 금액은 963만원입니다.
+dev_q009,doc_plus_calc,calc_mismatch,"2021년 미소금융 여성 지원 금액은 1055억원으로, 직전 연도인 2020년의 금액 1233억원에서 뺀 값은 -178억원입니다."
+dev_q014,doc_plus_calc,wrong_answer;calc_mismatch,2022년 여성 지원 금액이 2021년 여성 지원 금액보다 35억원 적습니다.
+dev_q018,table_calc,wrong_answer;calc_mismatch,"2015년 미소금융에서 여성과 남성 지원 건수의 합은 14,176건입니다."
+dev_q019,doc_plus_calc,wrong_answer;calc_mismatch,2025년 미소금융 여성 지원 금액에서 2024년 같은 집단의 금액을 뺀 결과는 41 억원입니다.
+dev_q021,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q022,table_lookup,not_grounded,2016년 미소금융에서 건당 평균 지원 금액이 가장 높은 연령대는 70대입니다.
+dev_q024,doc_plus_calc,wrong_answer;calc_mismatch,"2021년 미소금융 남성 지원 건수에서 직전 연도 같은 집단의 건수를 뺀 결과는 347,586건입니다."
+dev_q025,no_evidence,wrong_answer;not_grounded,2017년 서민·취약계층 지원 강화 방안에서 바꿔드림론의 확대 후 지원한도는 500만원입니다.
+dev_q026,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q029,doc_plus_calc,wrong_answer;calc_mismatch,2021년 미소금융 20대 지원 금액에서 2020년 같은 집단의 금액을 뺀 결과는 84 억원입니다.
+dev_q031,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q033,table_calc,wrong_answer;not_grounded;calc_mismatch,"2018년 미소금융에서 여성과 남성 지원 건수의 합은 5,776건입니다."
+dev_q034,doc_plus_calc,wrong_answer;calc_mismatch,2021년 20대 지원 건수는 직전 연도 대비 약 11.4% 감소했습니다.
+dev_q036,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q039,doc_plus_calc,wrong_answer;calc_mismatch,20대 지원 금액 차이는 10억원입니다.

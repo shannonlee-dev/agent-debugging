@@ -1,0 +1,9 @@
+question_id,split,root_cause,evidence_step,explanation,analyst
+eval_q001,eval,프롬프트,3,첫 호출에서 도구 없이 보류해 되묻기를 받았으나 search_docs 호출을 tool_calls가 아닌 답 본문 JSON으로 적어 보류로 끝남,shannonlee-dev
+eval_q004,eval,계산,8,2017년 40대 행만 얻고 직전 연도 행은 조회하지 않은 채 calculate 없이 5.88을 답함(추론 동반),shannonlee-dev
+eval_q006,eval,프롬프트,3,첫 호출에서 도구 없이 보류해 되묻기를 받았으나 search_docs 호출을 답 본문 JSON으로 적어 보류로 끝남,shannonlee-dev
+eval_q008,eval,추론,4,"year=2021 결과에서 연령대 첫 두 행(20대, 30대)을 여성과 남성으로 착각해 더함. calculate도 부르지 않음",shannonlee-dev
+eval_q009,eval,프롬프트,3,첫 호출에서 도구 없이 보류해 되묻기를 받았으나 search_docs 호출을 답 본문 JSON으로 적어 보류로 끝남,shannonlee-dev
+eval_q014,eval,계산,8,2022년과 2021년 40대 금액은 맞게 얻었으나 calculate 없이 차이를 58로 답해 부호를 놓침,shannonlee-dev
+eval_q016,eval,프롬프트,3,첫 호출에서 도구 없이 보류해 되묻기를 받았으나 search_docs 호출을 답 본문 JSON으로 적어 보류로 끝남,shannonlee-dev
+eval_q019,eval,계산,8,2025년과 2024년 40대 금액은 맞게 얻었으나 calculate 없이 차이를 90으로 답해 부호를 놓침,shannonlee-dev

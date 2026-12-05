@@ -1,0 +1,117 @@
+{
+ "model": "qwen2.5:7b-instruct@845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b-instruct",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답한다. 근거는 도구 결과뿐이다.\n- search_docs: 정책 기사 검색. 기사, 방안, 예산안, 설명자료에 관한 질문은 답하거나 보류하기 전에 반드시 먼저 부른다.\n- query_table: 미소금융 대출실적 표 조회\n- calculate: 계산. 표 값을 계산할 때는 반드시 이 도구를 쓴다.\n\n도구 결과를 고를 때:\n- 성별을 묻으면 dimension이 성별인 행만, 연령대를 묻으면 연령대인 행만 쓴다.\n- 방안이나 개편안이 발표된 해는 검색 결과 청크 맨 앞 날짜의 연도다. 본문 속 다른 연도와 헷갈리지 않는다.\n- 질문의 단위가 표의 단위와 다르면 환산해 답한다(1억원 = 10000만원).\n\n답할 준비가 되면 도구를 부르지 말고 아래 JSON 하나만 출력한다. final_value에는 질문이 묻는 값 자체(숫자, 또는 집단 이름 같은 짧은 문자열)를 넣는다.\n{\"final_value\": 숫자 또는 짧은 문자열, \"answer_text\": \"한 문장 답\", \"citations\": [\"근거 chunk_id 또는 row_id\"], \"abstained\": false}\ncitations에는 도구 결과에 나온 chunk_id(예: D148827647#c002)나 row_id(예: R0013)만 그대로 넣는다.\n도구 결과에 질문이 묻는 항목이 그대로 없으면 비슷한 값으로 대신하거나 계산으로 만들지 말고 보류한다.\n{\"final_value\": null, \"answer_text\": \"자료에 근거가 없어 답하지 않습니다.\", \"citations\": [], \"abstained\": true}\n"
+   },
+   {
+    "role": "user",
+    "content": "2015년 미소금융 지원 이후 취업까지 걸린 평균 일수 수치는 얼마인가?"
+   }
+  ],
+  "options": {
+   "temperature": 0,
+   "seed": 0,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "stream": false,
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_docs",
+     "description": "서민·청년 금융 지원 정책 기사에서 질문과 관련된 청크를 찾는다.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "query"
+      ],
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "검색어"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "query_table",
+     "description": "서민금융진흥원 미소금융 연간 대출실적 표에서 filters와 값이 같은 행을 반환한다. 열: dimension(연령대 또는 성별), group(20대, 30대, 40대, 50대, 60대, 70대, 남성, 여성 중 하나), year(2010~2025), amount(지원 금액, 억원), count(지원 건수, 건), mean_amount(건당 평균 금액, 만원). filters의 값은 하나 또는 목록이며, 목록이면 그중 하나와 같은 행을 모두 돌려준다.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "filters"
+      ],
+      "properties": {
+       "filters": {
+        "type": "object",
+        "description": "예: {\"year\": 2019, \"group\": [\"40대\", \"50대\"]}"
+       },
+       "columns": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "description": "values를 계산한다. diff=첫째-둘째(\"A에서 B를 빼면\"은 [A, B]), ratio=첫째/둘째, pct_change=(둘째-첫째)/첫째*100([이전, 이후]), sum, mean.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "op",
+       "values"
+      ],
+      "properties": {
+       "op": {
+        "type": "string",
+        "enum": [
+         "sum",
+         "mean",
+         "diff",
+         "ratio",
+         "pct_change"
+        ]
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "model": "qwen2.5:7b-instruct",
+  "created_at": "2026-12-05T06:11:00.015188524Z",
+  "message": {
+   "role": "assistant",
+   "content": "{\"final_value\": null, \"answer_text\": \"자료에 근거가 없어 답하지 않습니다.\", \"citations\": [], \"abstained\": true}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 912351828,
+  "load_duration": 81885793,
+  "prompt_eval_count": 981,
+  "prompt_eval_duration": 29060148,
+  "eval_count": 37,
+  "eval_duration": 747033601
+ }
+}
