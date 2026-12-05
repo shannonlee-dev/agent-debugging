@@ -1,0 +1,16 @@
+{
+  "command": "python -m agent.run --config configs/agent.yaml --questions data/eval/questions_dev.jsonl --output outputs/dev_before",
+  "config": "configs/agent.yaml",
+  "inputs": [
+    "data/eval/questions_dev.jsonl",
+    "configs/agent.yaml",
+    "agent/prompts/agent_v1.txt",
+    "data/kb/chunks.jsonl",
+    "data/kb/index/postings.json",
+    "data/kb/policy_table.csv"
+  ],
+  "outputs": [
+    "outputs/dev_before/answers.jsonl",
+    "outputs/dev_before/traces"
+  ]
+}

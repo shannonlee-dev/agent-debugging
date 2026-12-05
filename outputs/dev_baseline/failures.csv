@@ -1,0 +1,34 @@
+question_id,qtype,flags,answer_text
+dev_q001,document_fact,wrong_answer;not_grounded,2017년 새희망홀씨 대출의 한도는 300만원이었습니다.
+dev_q002,table_lookup,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q003,table_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+dev_q004,doc_plus_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+dev_q006,document_fact,wrong_answer;not_grounded,2017년 청년·대학생 임차보증금 상품의 군필자 연령 상한은 만 28세였습니다.
+dev_q007,table_lookup,wrong_answer;not_grounded,2013년 미소금융에서 여성에게는 50만원을 지원했습니다.
+dev_q008,table_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+dev_q009,doc_plus_calc,wrong_answer;not_grounded;calc_mismatch,2017년 개편안 발표 후 미소금융 여성 지원 금액이 직전 연도보다 10억원 감소했습니다.
+dev_q011,document_fact,wrong_answer;not_grounded,2021년 개편에서 햇살론17의 명칭은 햇살론Plus로 변경되었습니다.
+dev_q012,table_lookup,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q013,table_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+dev_q014,doc_plus_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+dev_q016,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q017,table_lookup,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q018,table_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+dev_q019,doc_plus_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+dev_q021,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q022,table_lookup,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q023,table_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+dev_q024,doc_plus_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+dev_q025,no_evidence,wrong_answer;not_grounded,2017년 바꿔드림론의 확대 후 지원한도는 500만원입니다.
+dev_q026,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q027,table_lookup,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q028,table_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+dev_q029,doc_plus_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+dev_q031,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q032,table_lookup,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q033,table_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+dev_q034,doc_plus_calc,wrong_answer;not_grounded;calc_mismatch,"2021년에 햇살론 유스 공급을 1400억원에서 2400억원으로 늘린 방안이 발표되었으며, 그해 미소금융 20대 지원 건수는 직전 연도 대비 -13.5% 감소했습니다."
+dev_q036,document_fact,wrong_answer;not_grounded,햇살론 공급 규모는 10조 원까지 늘리기로 하였습니다.
+dev_q037,table_lookup,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+dev_q038,table_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+dev_q039,doc_plus_calc,wrong_answer;not_grounded;calc_mismatch,"기사에서 찾은 해는 2021년이며, 미소금융 20대 지원 금액 차이는 10억원입니다."

@@ -1,0 +1,187 @@
+{
+ "model": "qwen2.5:7b-instruct@845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b-instruct",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답한다. 근거는 도구 결과뿐이다.\n- search_docs: 정책 기사 검색\n- query_table: 미소금융 대출실적 표 조회\n- calculate: 계산. 표 값을 계산할 때는 반드시 이 도구를 쓴다.\n\n답할 준비가 되면 도구를 부르지 말고 아래 JSON 하나만 출력한다.\n{\"final_value\": 숫자 또는 짧은 문자열, \"answer_text\": \"한 문장 답\", \"citations\": [\"근거 chunk_id 또는 row_id\"], \"abstained\": false}\n자료에 근거가 없으면 {\"final_value\": null, \"answer_text\": \"자료에 근거가 없어 답하지 않습니다.\", \"citations\": [], \"abstained\": true}\n"
+   },
+   {
+    "role": "user",
+    "content": "2022년 미소금융에서 20대 지원 건수에서 30대 지원 건수를 뺀 차이는 몇 건인가?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "index": 0,
+       "name": "query_table",
+       "arguments": {
+        "columns": [
+         "count"
+        ],
+        "filters": {
+         "group": "20대",
+         "year": 2022
+        }
+       }
+      }
+     },
+     {
+      "function": {
+       "index": 1,
+       "name": "query_table",
+       "arguments": {
+        "columns": [
+         "count"
+        ],
+        "filters": {
+         "group": "30대",
+         "year": 2022
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_name": "query_table",
+    "content": "[{\"row_id\": \"R0073\", \"count\": \"1464\"}]"
+   },
+   {
+    "role": "tool",
+    "tool_name": "query_table",
+    "content": "[{\"row_id\": \"R0074\", \"count\": \"3844\"}]"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "index": 0,
+       "name": "calculate",
+       "arguments": {
+        "op": "diff",
+        "values": [
+         1464,
+         3844
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_name": "calculate",
+    "content": "{\"value\": -2380, \"op\": \"diff\", \"inputs\": [1464, 3844]}"
+   }
+  ],
+  "options": {
+   "temperature": 0,
+   "seed": 0,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "stream": false,
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_docs",
+     "description": "서민·청년 금융 지원 정책 기사에서 질문과 관련된 청크를 찾는다.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "query"
+      ],
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "검색어"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "query_table",
+     "description": "서민금융진흥원 미소금융 연간 대출실적 표에서 filters와 값이 같은 행을 반환한다. 열: dimension(연령대 또는 성별), group(20대~70대, 남성, 여성), year(2010~2025), amount(지원 금액, 억원), count(지원 건수, 건), mean_amount(건당 평균 금액, 만원).",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "filters"
+      ],
+      "properties": {
+       "filters": {
+        "type": "object",
+        "description": "예: {\"year\": 2019, \"group\": \"40대\"}"
+       },
+       "columns": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "description": "values를 계산한다. diff=첫째-둘째, ratio=첫째/둘째, pct_change=(둘째-첫째)/첫째*100, sum, mean.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "op",
+       "values"
+      ],
+      "properties": {
+       "op": {
+        "type": "string",
+        "enum": [
+         "sum",
+         "mean",
+         "diff",
+         "ratio",
+         "pct_change"
+        ]
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "model": "qwen2.5:7b-instruct",
+  "created_at": "2026-12-05T04:50:47.366710103Z",
+  "message": {
+   "role": "assistant",
+   "content": "{\"final_value\": -2380, \"answer_text\": \"20대 지원 건수는 30대 지원 건수보다 2380건 적습니다.\", \"citations\": [\"R0073\", \"R0074\"], \"abstained\": false}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1590108788,
+  "load_duration": 80149449,
+  "prompt_eval_count": 879,
+  "prompt_eval_duration": 42942385,
+  "eval_count": 65,
+  "eval_duration": 1351933365
+ }
+}

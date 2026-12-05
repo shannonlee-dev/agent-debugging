@@ -1,0 +1,12 @@
+question_id,qtype,flags,answer_text
+eval_q001,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+eval_q003,table_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+eval_q006,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+eval_q008,table_calc,wrong_answer;calc_mismatch,"2021년 미소금융에서 여성과 남성 지원 건수의 합은 53,546건입니다."
+eval_q009,doc_plus_calc,wrong_answer;not_grounded;calc_mismatch,2023년 미소금융 40대 지원 금액은 직전 연도 같은 집단의 금액보다 325억원 적습니다.
+eval_q010,no_evidence,wrong_answer;not_grounded,2016년 미소금융 여성 이용자의 자치구별 평균 소득은 1167.58만원입니다.
+eval_q011,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+eval_q012,table_lookup,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+eval_q016,document_fact,wrong_answer,자료에 근거가 없어 답하지 않습니다.
+eval_q018,table_calc,wrong_answer;calc_mismatch,자료에 근거가 없어 답하지 않습니다.
+eval_q019,doc_plus_calc,wrong_answer;calc_mismatch,응답 형식을 해석하지 못해 답을 보류합니다.

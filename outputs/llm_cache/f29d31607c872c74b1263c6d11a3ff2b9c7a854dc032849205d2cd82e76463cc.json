@@ -1,0 +1,39 @@
+{
+ "model": "qwen2.5:7b-instruct@845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b-instruct",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답한다. 도구 없이 알고 있는 지식으로 답한다.\n아래 JSON 하나만 출력한다.\n{\"final_value\": 숫자 또는 짧은 문자열, \"answer_text\": \"한 문장 답\", \"citations\": [], \"abstained\": false}\n모르면 {\"final_value\": null, \"answer_text\": \"답할 근거가 없습니다.\", \"citations\": [], \"abstained\": true}\n"
+   },
+   {
+    "role": "user",
+    "content": "2013년 미소금융 20대의 지원 건수를 기준으로 30대의 지원 건수는 몇 퍼센트 더 많거나 적은가? 증가를 양수로 표시하고 소수 둘째 자리까지 답하세요."
+   }
+  ],
+  "options": {
+   "temperature": 0,
+   "seed": 0,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "stream": false
+ },
+ "response": {
+  "model": "qwen2.5:7b-instruct",
+  "created_at": "2026-12-05T04:49:39.32955282Z",
+  "message": {
+   "role": "assistant",
+   "content": "{\"final_value\": null, \"answer_text\": \"답할 근거가 없습니다.\", \"citations\": [], \"abstained\": true}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 891230627,
+  "load_duration": 114084697,
+  "prompt_eval_count": 185,
+  "prompt_eval_duration": 40890615,
+  "eval_count": 32,
+  "eval_duration": 685091613
+ }
+}

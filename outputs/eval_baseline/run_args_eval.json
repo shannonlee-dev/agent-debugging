@@ -1,0 +1,15 @@
+{
+  "command": "python -m agent_eval --config configs/eval.yaml --run outputs/eval_baseline --gold data/eval/gold_eval.jsonl --output outputs/eval_baseline",
+  "config": "configs/eval.yaml",
+  "inputs": [
+    "outputs/eval_baseline/answers.jsonl",
+    "outputs/eval_baseline/traces",
+    "data/eval/gold_eval.jsonl",
+    "data/kb/chunks.jsonl",
+    "data/kb/policy_table.csv"
+  ],
+  "outputs": [
+    "outputs/eval_baseline/eval_metrics.json",
+    "outputs/eval_baseline/failures.csv"
+  ]
+}

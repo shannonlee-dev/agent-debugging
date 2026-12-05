@@ -1,0 +1,16 @@
+{
+  "command": "python -m agent_eval --config configs/eval.yaml --run outputs/eval_before --gold data/eval/gold_eval.jsonl --output outputs/eval_before --record-run",
+  "config": "configs/eval.yaml",
+  "inputs": [
+    "outputs/eval_before/answers.jsonl",
+    "outputs/eval_before/traces",
+    "data/eval/gold_eval.jsonl",
+    "data/kb/chunks.jsonl",
+    "data/kb/policy_table.csv"
+  ],
+  "outputs": [
+    "outputs/eval_before/eval_metrics.json",
+    "outputs/eval_before/failures.csv",
+    "outputs/eval_before/eval_run_before.json"
+  ]
+}

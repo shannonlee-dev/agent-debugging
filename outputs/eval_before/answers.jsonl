@@ -1,0 +1,20 @@
+{"question_id": "eval_q001", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q002", "final_value": 1085.57, "answer_text": "2020년 미소금융 남성의 건당 평균 지원 금액은 1085.57 만원입니다.", "citations": ["R0117"], "abstained": false}
+{"question_id": "eval_q003", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q004", "final_value": 102, "answer_text": "40대의 지원 금액은 10억원 증가했습니다.", "citations": ["R0045", "R0039"], "abstained": false}
+{"question_id": "eval_q005", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q006", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q007", "final_value": 4721, "answer_text": "2021년 미소금융 60대의 지원 건수는 4721건입니다.", "citations": ["R0071"], "abstained": false}
+{"question_id": "eval_q008", "final_value": 53546, "answer_text": "2021년 미소금융에서 여성과 남성 지원 건수의 합은 53,546건입니다.", "citations": ["R0067", "R0068", "R0069", "R0070", "R0071", "R0072", "R0119", "R0120"], "abstained": false}
+{"question_id": "eval_q009", "final_value": 325, "answer_text": "2023년 미소금융 40대 지원 금액은 직전 연도 같은 집단의 금액보다 325억원 적습니다.", "citations": ["R0081"], "abstained": false}
+{"question_id": "eval_q010", "final_value": 1167.58, "answer_text": "2016년 미소금융 여성 이용자의 자치구별 평균 소득은 1167.58만원입니다.", "citations": ["R0110"], "abstained": false}
+{"question_id": "eval_q011", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q012", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q013", "final_value": -2380, "answer_text": "20대 지원 건수는 30대 지원 건수보다 2380건 적습니다.", "citations": ["R0073", "R0074"], "abstained": false}
+{"question_id": "eval_q014", "final_value": -58, "answer_text": "2022년 미소금융 40대 지원 금액은 전년 대비 58억원 줄었습니다.", "citations": ["R0075", "R0069"], "abstained": false}
+{"question_id": "eval_q015", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q016", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q017", "final_value": 1039.12, "answer_text": "2023년 미소금융 여성의 건당 평균 지원 금액은 1039.12 만원입니다.", "citations": ["R0124"], "abstained": false}
+{"question_id": "eval_q018", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q019", "final_value": null, "answer_text": "응답 형식을 해석하지 못해 답을 보류합니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q020", "final_value": null, "answer_text": "자료에 근거가 없어 답하지 않습니다.", "citations": [], "abstained": true}

@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | 자료와 평가셋 | 1~3 | shannonlee-dev |
 | 에이전트와 실행 기록 | 4~5 | shannonlee-dev |
+| 평가와 원인 분류 | 6~7 | shannonlee-dev |
 
 ## 지식 베이스
 
@@ -83,7 +84,7 @@ exit=0
 
 ## 에이전트
 
-모델은 [Ollama](https://ollama.com) v0.13.5의 `qwen2.5:7b-instruct`(digest `845dbda0ea48`)이고, 결정적 설정 `temperature 0, seed 0, num_ctx 8192`로 호출한다(`configs/agent.yaml`). 다른 호스트를 쓰려면 `OLLAMA_HOST`를 지정한다. 모든 모델 호출은 `agent/model_client.py`를 거친다. 응답은 요청 SHA-256 이름으로 `outputs/llm_cache/`에 저장된다. `--replay`는 이 캐시만 읽고, 캐시가 없으면 `[CacheMiss]`를 출력하고 종료 코드 1로 끝난다.
+모델은 [Ollama](https://ollama.com) v0.13.5의 `qwen2.5:7b-instruct`(digest `845dbda0ea48`)이고, 결정적 설정 `temperature 0, seed 0, num_ctx 8192, num_predict 512`로 호출한다(`configs/agent.yaml`). 다른 호스트를 쓰려면 `OLLAMA_HOST`를 지정한다. 모든 모델 호출은 `agent/model_client.py`를 거친다. 응답은 요청 SHA-256 이름으로 `outputs/llm_cache/`에 저장된다. `--replay`는 이 캐시만 읽고, 캐시가 없으면 `[CacheMiss]`를 출력하고 종료 코드 1로 끝난다.
 
 ```bash
 ollama pull qwen2.5:7b-instruct
@@ -97,3 +98,25 @@ python -m agent.trace_view --trace outputs/dry_run/traces/dry_run_q001.jsonl
 - 모델 호출은 질문당 최대 6번이다. 그 안에 답하지 않으면 답을 보류한다.
 - `--mode baseline`은 도구 없이 모델만으로 답한다.
 - 청크 크기(`chunk_chars`, 현재 550)는 평가 명령을 만든 뒤 dev 질문으로 값별로 비교할 예정이다.
+
+## 평가
+
+`agent_eval`은 모델과 네트워크 없이 답변, 실행 기록, 정답, KB 파일만 읽는다. 실행 폴더마다 `eval_metrics.json`, `failures.csv`, `run_args_eval.json`을 쓴다. 개선 전 eval은 `--record-run`으로 정답을 읽기 전에 `eval_run_before.json`을 먼저 쓴다. 숫자 답은 문자열이어도 쉼표를 뺀 숫자로 읽어 비교한다.
+
+```bash
+python -m agent.run --config configs/agent.yaml --questions data/eval/questions_dev.jsonl --output outputs/dev_before
+python -m agent.run --config configs/agent.yaml --questions data/eval/questions_dev.jsonl --output outputs/dev_baseline --mode baseline
+python -m agent.run --config configs/agent.yaml --questions data/eval/questions_eval.jsonl --output outputs/eval_before
+python -m agent.run --config configs/agent.yaml --questions data/eval/questions_eval.jsonl --output outputs/eval_baseline --mode baseline
+python -m agent_eval --config configs/eval.yaml --run outputs/dev_before --gold data/eval/gold_dev.jsonl --output outputs/dev_before
+python -m agent_eval --config configs/eval.yaml --run outputs/dev_baseline --gold data/eval/gold_dev.jsonl --output outputs/dev_baseline
+python -m agent_eval --config configs/eval.yaml --run outputs/eval_before --gold data/eval/gold_eval.jsonl --output outputs/eval_before --record-run
+python -m agent_eval --config configs/eval.yaml --run outputs/eval_baseline --gold data/eval/gold_eval.jsonl --output outputs/eval_baseline
+```
+
+| 실행 | 정답률 | 근거 충실성 | 계산 정확도 | 게이트 어긋남(trace_complete / citation_valid / calc_tool_match) |
+| --- | ---: | ---: | ---: | --- |
+| dev 베이스라인 | 0.175 | 0.775 | 0.0 | 0 / 0 / 16 |
+| dev 개선 전 | 0.4 | 0.95 | 0.3125 | 0 / 0 / 11 |
+| eval 베이스라인 | 0.2 | 0.8 | 0.0 | 0 / 0 / 8 |
+| eval 개선 전 | 0.45 | 0.9 | 0.375 | 0 / 0 / 5 |

@@ -1,0 +1,145 @@
+{
+ "model": "qwen2.5:7b-instruct@845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b-instruct",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답한다. 근거는 도구 결과뿐이다.\n- search_docs: 정책 기사 검색\n- query_table: 미소금융 대출실적 표 조회\n- calculate: 계산. 표 값을 계산할 때는 반드시 이 도구를 쓴다.\n\n답할 준비가 되면 도구를 부르지 말고 아래 JSON 하나만 출력한다.\n{\"final_value\": 숫자 또는 짧은 문자열, \"answer_text\": \"한 문장 답\", \"citations\": [\"근거 chunk_id 또는 row_id\"], \"abstained\": false}\n자료에 근거가 없으면 {\"final_value\": null, \"answer_text\": \"자료에 근거가 없어 답하지 않습니다.\", \"citations\": [], \"abstained\": true}\n"
+   },
+   {
+    "role": "user",
+    "content": "햇살론17 명칭을 바꾸기로 한 개편안이 발표된 해를 기사에서 찾으세요. 그해 미소금융 20대 지원 금액에서 직전 연도 같은 집단의 금액을 빼면 몇 억원인가요?"
+   }
+  ],
+  "options": {
+   "temperature": 0,
+   "seed": 0,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "stream": false,
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_docs",
+     "description": "서민·청년 금융 지원 정책 기사에서 질문과 관련된 청크를 찾는다.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "query"
+      ],
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "검색어"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "query_table",
+     "description": "서민금융진흥원 미소금융 연간 대출실적 표에서 filters와 값이 같은 행을 반환한다. 열: dimension(연령대 또는 성별), group(20대~70대, 남성, 여성), year(2010~2025), amount(지원 금액, 억원), count(지원 건수, 건), mean_amount(건당 평균 금액, 만원).",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "filters"
+      ],
+      "properties": {
+       "filters": {
+        "type": "object",
+        "description": "예: {\"year\": 2019, \"group\": \"40대\"}"
+       },
+       "columns": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "description": "values를 계산한다. diff=첫째-둘째, ratio=첫째/둘째, pct_change=(둘째-첫째)/첫째*100, sum, mean.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "op",
+       "values"
+      ],
+      "properties": {
+       "op": {
+        "type": "string",
+        "enum": [
+         "sum",
+         "mean",
+         "diff",
+         "ratio",
+         "pct_change"
+        ]
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "model": "qwen2.5:7b-instruct",
+  "created_at": "2026-12-05T04:48:54.737143482Z",
+  "message": {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_i9az0os3",
+     "function": {
+      "index": 0,
+      "name": "search_docs",
+      "arguments": {
+       "query": "햇살론17 개편"
+      }
+     }
+    },
+    {
+     "id": "call_5gv0i3w4",
+     "function": {
+      "index": 1,
+      "name": "query_table",
+      "arguments": {
+       "columns": [
+        "year",
+        "amount"
+       ],
+       "filters": {
+        "group": "20대"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1458491029,
+  "load_duration": 76025796,
+  "prompt_eval_count": 692,
+  "prompt_eval_duration": 41252858,
+  "eval_count": 61,
+  "eval_duration": 1273314301
+ }
+}
